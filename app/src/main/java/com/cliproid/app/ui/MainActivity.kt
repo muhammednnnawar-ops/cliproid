@@ -154,6 +154,11 @@ class MainActivity : AppCompatActivity() {
         reloadAll()
     }
 
+    override fun onResume() {
+        super.onResume()
+        updateShizukuBanner()
+    }
+
     override fun onStop() {
         runCatching { unregisterReceiver(serviceReceiver) }
         super.onStop()
@@ -259,7 +264,7 @@ class MainActivity : AppCompatActivity() {
         when {
             !shizukuInstalled -> {
                 setBannerStyle(R.color.status_err_bg, R.color.status_err_text)
-                binding.tvShizukuStatus.text = "تطبيق Shizuku غير مثبت — ثبته لتشغيل النسخ التلقائي"
+                binding.tvShizukuStatus.text = "تطبيق شيزوكو غير مثبت — ثبّته لتشغيل النسخ التلقائي"
                 binding.btnShizukuAction.visibility = View.VISIBLE
                 binding.btnShizukuAction.text = "تحميل"
                 binding.btnShizukuAction.setOnClickListener {
@@ -269,9 +274,9 @@ class MainActivity : AppCompatActivity() {
 
             !binderAlive -> {
                 setBannerStyle(R.color.status_warn_bg, R.color.status_warn_text)
-                binding.tvShizukuStatus.text = "Shizuku متوقف — افتحه واضغط Start لتفعيل الخلفية"
+                binding.tvShizukuStatus.text = "شيزوكو متوقف — افتحه واضغط تشغيل لتفعيل الخلفية"
                 binding.btnShizukuAction.visibility = View.VISIBLE
-                binding.btnShizukuAction.text = "فتح Shizuku"
+                binding.btnShizukuAction.text = "فتح شيزوكو"
                 binding.btnShizukuAction.setOnClickListener {
                     val launch = packageManager.getLaunchIntentForPackage(SHIZUKU_PACKAGE)
                     if (launch != null) startActivity(launch)
@@ -280,7 +285,7 @@ class MainActivity : AppCompatActivity() {
 
             !hasPermission -> {
                 setBannerStyle(R.color.status_warn_bg, R.color.status_warn_text)
-                binding.tvShizukuStatus.text = "Shizuku شغال — اضغط للسماح لـ Cliproid"
+                binding.tvShizukuStatus.text = "شيزوكو شغال — اضغط للسماح للتطبيق بالعمل"
                 binding.btnShizukuAction.visibility = View.VISIBLE
                 binding.btnShizukuAction.text = "السماح"
                 binding.btnShizukuAction.setOnClickListener {
@@ -302,7 +307,7 @@ class MainActivity : AppCompatActivity() {
 
             else -> {
                 setBannerStyle(R.color.status_ok_bg, R.color.status_ok_text)
-                binding.tvShizukuStatus.text = "● Shizuku متصل — المراقبة التلقائية شغالة في الخلفية"
+                binding.tvShizukuStatus.text = "● شيزوكو متصل — المراقبة التلقائية شغالة في الخلفية"
                 binding.btnShizukuAction.visibility = View.GONE
                 if (serviceState != ClipboardMonitorService.MonitorState.ACTIVE) {
                     ClipboardMonitorService.start(this, reattach = true)
