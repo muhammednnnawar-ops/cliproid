@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cliproid</string>
+    <string name="search_hint">ابحث في كل النسخ...</string>
+    <string name="empty_title">مفيش نسخ محفوظة هنا لسه</string>
+    <string name="empty_subtitle">انسخ أي نص أو رابط وهيتحفظ ويتصنف هنا تلقائياً</string>
+    <string name="notif_channel_name">مراقبة الحافظة</string>
+    <string name="notif_channel_desc">إشعار خفيف لإبقاء مراقبة الحافظة عبر Shizuku شغالة في الخلفية</string>
+</resources>
