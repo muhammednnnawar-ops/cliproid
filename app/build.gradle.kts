@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.cliproid.app"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.cliproid.app"
@@ -79,5 +79,5 @@ dependencies {
     implementation("dev.rikka.shizuku:provider:13.1.5")
 
     // Hidden API bypass for accessing IClipboard via ShizukuBinderWrapper on Android 10-14+
-    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")
 }
